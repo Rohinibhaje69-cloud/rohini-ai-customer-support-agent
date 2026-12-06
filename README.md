@@ -38,3 +38,10 @@ Gmail Trigger -> AI Agent (GPT-4.1) -> Pinecone Vector Store -> Gmail Reply
 
 This workflow contains no API keys or passwords.
 You will need to connect your own credentials after importing.
+
+## Contact
+
+Rohini Bhaje
+Data Analyst | Bhandara, Maharashtra
+Email: bhajerohini@gmail.com
+LinkedIn: https://www.linkedin.com/in/rohini-bhaje-ba5371295/
