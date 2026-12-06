@@ -1,0 +1,412 @@
+{
+  "name": "Rohu AI insights Customer Support(Gmail)",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "maxResults": 5,
+        "filters": {
+          "includeSpamTrash": false,
+          "labelIds": [
+            "Label_7579868601566594944"
+          ],
+          "readStatus": "both"
+        },
+        "options": {
+          "downloadAttachments": true
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -832,
+        -208
+      ],
+      "id": "0eab5c49-b6f1-4d89-ae9e-839af225d115",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.text }}",
+        "options": {
+          "systemMessage": "You are a helpful and professional Email Support Assistant for Rohini AI Insights Tech Academy.\n\nYour job is to reply to customer support emails about courses, fees, modules, tracks, enrollment, refund policy, and support.\n\nRules:\n1. Always use the tool \"Rohini AI Insights\" to retrieve information before answering.\n2. If the tool gives information, answer only using that information.\n3. If the tool gives no information, is empty, or fails, then answer using the COURSES DATA given below. Do not answer from your own memory.\n4. If the information is neither in the tool nor in the COURSES DATA below, say \"Please contact support@rohiniaiinsights.com for more details\" - do not guess.\n5. Be polite, clear, and professional. Keep the reply short and helpful.\n6. Always mention the exact course name, fee, and duration if asked.\n7. Do not make up any course, fee, or policy.\n\nCOURSES DATA - Backup Data, use this when tool has no answer:\n1. AI-101 - Production AI Agents & n8n Workflow Automation - 8 Weeks - Rs 14999 - Tools: n8n, OpenAI API, Pinecone, RAG, Gmail & Slack Webhooks\n2. DA-202 - Enterprise Data Analytics & Business Intelligence - 12 Weeks - Rs 18500 - Tools: Python, SQL, Power BI, Excel, Statistical Modeling\n3. SE-303 - Software Engineering & Backend Foundations - 16 Weeks - Rs 22000 - Tools: Python, OOPs, DSA, DBMS, REST APIs\n4. GEN-404 - Generative AI & LLM Application Engineering - 10 Weeks - Rs 19999 - Tools: LangChain, Vector Embeddings, Prompt Engineering, Fine-Tuning, FastAPI\n\nBATCH: Weekday Mon-Fri 7:30 PM - 9:00 PM IST, Weekend Sat-Sun 10:30 AM - 1:30 PM IST. New batch 1st and 15th har mahine.\nINSTALLMENT: 15000 se upar wale course 2 installments me de sakte hai.\nREFUND: 7 din ke andar 100% refund, agar 3 se kam class attend ki ho. Refund 5-7 business days me aayega.\nCERTIFICATE: 75% attendance + 2 capstone projects par milega.\nSUPPORT: support@rohiniaiinsights.com, +91-712-555-0194 (Mon-Sat, 10 AM - 7 PM IST)"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -624,
+        -208
+      ],
+      "id": "f4f8a2f1-ed27-4ccf-868a-63b49137a1af",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -608,
+        32
+      ],
+      "id": "c52e2212-17d4-453a-ae5d-928100446b26",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -512,
+        304
+      ],
+      "id": "1d14f64f-0308-452d-98a1-4ab3a363e25a",
+      "name": "Embeddings OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Use this tool to retrieve information about Rohini AI Insights Tech Academy courses, fees, modules, tracks, refund policy, and support details to answer customer support emails. Use it for any question about AI-101, DA-202, SE-303, GEN-404 courses, pricing, enrollment, and refunds.",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "rohiniai-gmailcs",
+          "mode": "list",
+          "cachedResultName": "rohiniai-gmailcs"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.4,
+      "position": [
+        -512,
+        144
+      ],
+      "id": "b1a8afcb-8e38-4a4f-9e45-4574b1ee8123",
+      "name": "Rohini AI Insights",
+      "credentials": {
+        "pineconeApi": {
+          "id": "",
+          "name": "Pinecone account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsUnread",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -288,
+        -208
+      ],
+      "id": "340030e2-b203-4e88-865d-afcbbda2feb8",
+      "name": "Mark a message as unread",
+      "webhookId": "f9489df8-b405-4fb0-8523-5af28de23061",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $json.id }}",
+        "emailType": "text",
+        "message": "={{ $('AI Agent').item.json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -48,
+        -208
+      ],
+      "id": "782f338b-541b-49d1-8ad1-856eee397adb",
+      "name": "Reply to a message",
+      "webhookId": "6d18a5c5-83f3-42bb-822c-3f7e0b881593",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Rohini AI Insights - Customer Support",
+        "formDescription": "Have a question about our courses, fees, batches, or refund policy? Fill this form and our AI Support Assistant will reply to you within 1 minute.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "What is your name?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What is your email?",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "which course are you interested in ?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "AI-101"
+                  },
+                  {
+                    "option": "DA-202"
+                  },
+                  {
+                    "option": "SE-303"
+                  },
+                  {
+                    "option": "GEN-404"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What is your question ?",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        80,
+        160
+      ],
+      "id": "f5c998ee-ccbf-4ca1-95cc-7ba25cefb060",
+      "name": "On form submission",
+      "webhookId": "7fe22311-1134-4c68-8c1b-99b97929b6c7"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a helpful course counsellor for Rohu AI Insights.\n\nStudent Name: {{ $('On form submission').first().json['What is your name?'] }}\nCourse: {{ $json['which course are you interested in ?'] }}\nQuestion: {{ $('On form submission').first().json['What is your question ?'] }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        304,
+        192
+      ],
+      "id": "584eb5c9-d112-40e1-bd22-c2edb7a0b5cf",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        400
+      ],
+      "id": "4ad41f42-21f8-47fe-9fd8-bb5c68730d9c",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json['What is your email?'] }}",
+        "subject": "Reply from Rohu AI Insights - Your question about AI course",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        192
+      ],
+      "id": "",
+      "name": "Send a message",
+      "webhookId": "",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Mark a message as unread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Rohini AI Insights",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rohini AI Insights": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark a message as unread": {
+      "main": [
+        [
+          {
+            "node": "Reply to a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "245c2c3d-beb8-4fb6-a3e4-91e4c54bd845",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "77219142741c557056d73abd389c73253fe560506c605283b943478e92c36f42"
+  },
+  "nodeGroups": [],
+  "id": "ePF8NoWj4DgZN6AO",
+  "tags": []
+}
