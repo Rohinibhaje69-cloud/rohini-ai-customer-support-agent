@@ -41,7 +41,8 @@ You will need to connect your own credentials after importing.
 
 ## Contact
 
-Rohini Bhaje
-Data Analyst | Bhandara, Maharashtra
-Email: bhajerohini@gmail.com
-LinkedIn: https://www.linkedin.com/in/rohini-bhaje-ba5371295/
+-**Name:** Rohini Bhaje
+-**Role:** Data Analyst | Associate Data Analyst
+-**Location:** Bhandara, Maharashtra
+-**Email:** bhajerohini@gmail.com
+-**LinkedIn:** https://www.linkedin.com/in/rohini-bhaje-ba5371295/
